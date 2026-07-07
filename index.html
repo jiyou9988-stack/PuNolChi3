@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오늘의 푸놀치 마음밥상</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 아기자기하고 따뜻한 느낌을 주는 폰트 (Gamja Flower, Noto Sans KR) 로드 -->
+    <link href="https://fonts.googleapis.com/css2?family=Gamja+Flower&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            50: '#fdfbf7',
+                            100: '#fbf7ed',
+                            200: '#f6ecda',
+                        },
+                        apricot: {
+                            50: '#fffcf9',
+                            100: '#fef1e1',
+                            200: '#fde0be',
+                            300: '#fbca94',
+                            500: '#f59e0b',
+                        },
+                        leaf: {
+                            50: '#f4f9f1',
+                            100: '#e8f3e1',
+                            200: '#d0e7c4',
+                            500: '#7cb342',
+                            600: '#689f38',
+                        }
+                    },
+                    fontFamily: {
+                        'gamja': ['Gamja Flower', 'cursive'],
+                        'sans': ['Noto Sans KR', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #fdfbf7; /* 부드러운 크림색 기본 배경 */
+        }
+        .title-font {
+            font-family: 'Gamja Flower', cursive;
+        }
+        /* 감정 선택 시 부드러운 바운스 애니메이션 */
+        .bounce-hover:hover {
+            transform: translateY(-4px);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        /* 스크롤바 커스텀 */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fdfbf7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d0e7c4;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-slate-800 min-h-screen flex flex-col selection:bg-apricot-200">
+
+    <!-- 상단 헤더 영역 -->
+    <header class="py-6 px-4 border-b border-leaf-100 bg-white/60 backdrop-blur-sm sticky top-0 z-40 shadow-sm">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-3">
+                <!-- 새싹과 그릇 모양의 귀여운 로고 데코레이션 -->
+                <div class="w-10 h-10 bg-leaf-100 rounded-full flex items-center justify-center text-leaf-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"/>
+                        <path d="M12 6V18"/>
+                        <path d="M12 10C13.5 8.5 15.5 8.5 17 10"/>
+                        <path d="M12 14C10.5 12.5 8.5 12.5 7 14"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold title-font text-leaf-600 tracking-wide">오늘의 푸놀치 마음밥상</h1>
+                    <p class="text-xs text-slate-500">푸드플레이(Food Play) 예술치료와 시적인 기록이 함께하는 공간</p>
+                </div>
+            </div>
+            <!-- 총 저장된 기록 개수 배지 -->
+            <div class="bg-apricot-100 text-apricot-500 text-xs px-3 py-1 rounded-full font-medium border border-apricot-200 flex items-center gap-1.5">
+                🌸 내 마음 기록첩 <span id="record-count" class="font-bold">0</span>개
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8 flex flex-col gap-8">
+        
+        <!-- 인트로 슬로건 섹션 -->
+        <section class="text-center py-4">
+            <h2 class="text-xl sm:text-2xl font-semibold title-font text-slate-700">오늘 당신의 마음은 어떤 색인가요?</h2>
+            <p class="text-sm text-slate-500 mt-1">지금 이 순간 느껴지는 마음 상태를 선택하고, 지친 마음에 편안한 밥상을 차려주세요.</p>
+        </section>
+
+        <!-- 1단계: 감정 선택 섹션 -->
+        <section class="bg-white rounded-3xl p-6 shadow-sm border border-leaf-100/60">
+            <div class="flex items-center gap-2 mb-4 text-leaf-600 font-semibold">
+                <span class="w-1.5 h-6 bg-leaf-500 rounded-full inline-block"></span>
+                <span>STEP 1. 지금 나의 마음 상태 고르기</span>
+            </div>
+            
+            <!-- 감정 버튼 레이아웃 -->
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-3">
+                <!-- 기쁨 -->
+                <button type="button" onclick="selectEmotion('joy')" id="btn-joy" class="bounce-hover flex flex-col items-center justify-center p-3 rounded-2xl border border-amber-100 bg-amber-50/30 text-amber-900 transition-all focus:outline-none">
+                    <span class="text-3xl mb-1">💛</span>
+                    <span class="font-semibold text-sm">기쁨</span>
+                </button>
+                <!-- 불안 -->
+                <button type="button" onclick="selectEmotion('anxiety')" id="btn-anxiety" class="bounce-hover flex flex-col items-center justify-center p-3 rounded-2xl border border-sky-100 bg-sky-50/30 text-sky-900 transition-all focus:outline-none">
+                    <span class="text-3xl mb-1">💜</span>
+                    <span class="font-semibold text-sm">불안</span>
+                </button>
+                <!-- 슬픔 -->
+                <button type="button" onclick="selectEmotion('sadness')" id="btn-sadness" class="bounce-hover flex flex-col items-center justify-center p-3 rounded-2xl border border-indigo-100 bg-indigo-50/30 text-indigo-900 transition-all focus:outline-none">
+                    <span class="text-3xl mb-1">💙</span>
+                    <span class="font-semibold text-sm">슬픔</span>
+                </button>
+                <!-- 화남 -->
+                <button type="button" onclick="selectEmotion('anger')" id="btn-anger" class="bounce-hover flex flex-col items-center justify-center p-3 rounded-2xl border border-rose-100 bg-rose-50/30 text-rose-900 transition-all focus:outline-none">
+                    <span class="text-3xl mb-1">❤️</span>
+                    <span class="font-semibold text-sm">화남</span>
+                </button>
+                <!-- 지침 -->
+                <button type="button" onclick="selectEmotion('exhausted')" id="btn-exhausted" class="bounce-hover flex flex-col items-center justify-center p-3 rounded-2xl border border-emerald-100 bg-emerald-50/30 text-emerald-900 transition-all focus:outline-none">
+                    <span class="text-3xl mb-1">💚</span>
+                    <span class="font-semibold text-sm">지침</span>
+                </button>
+                <!-- 감사 -->
+                <button type="button" onclick="selectEmotion('gratitude')" id="btn-gratitude" class="bounce-hover flex flex-col items-center justify-center p-3 rounded-2xl border border-apricot-150 bg-apricot-100/20 text-apricot-900 transition-all focus:outline-none">
+                    <span class="text-3xl mb-1">🧡</span>
+                    <span class="font-semibold text-sm">감사</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 2단계: 마음밥상 및 추천 푸놀치 활동 -->
+        <section id="recommendation-box" class="hidden grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+            
+            <!-- 왼쪽: 시각 접시 (푸드아트 접시) -->
+            <div class="md:col-span-5 bg-white rounded-3xl p-6 border border-leaf-100/60 flex flex-col items-center justify-center relative overflow-hidden shadow-sm">
+                <span class="absolute top-4 left-4 text-xs font-semibold text-slate-400">🍽️ 마음밥상 플레이트</span>
+                
+                <!-- 접시 비주얼 -->
+                <div class="w-48 h-48 rounded-full border-4 border-slate-100 bg-slate-50 flex items-center justify-center relative shadow-inner mt-4">
+                    <!-- 접시 테두리 데코레이션 -->
+                    <div class="absolute inset-2 rounded-full border border-dashed border-slate-200"></div>
+                    
+                    <!-- 감정에 따라 소환되는 음식 비주얼 아이콘 배치기 -->
+                    <div id="plate-food-container" class="absolute inset-0 flex flex-wrap items-center justify-center gap-1.5 p-6 select-none transition-all duration-500">
+                        <!-- 여기에 자바스크립트로 식재료 그림이 스폰됩니다 -->
+                    </div>
+                </div>
+
+                <!-- 셰이크/재배치 터치 안내 -->
+                <button onclick="shakePlate()" class="mt-4 text-xs text-leaf-500 hover:text-leaf-600 transition-colors flex items-center gap-1">
+                    <span>🔄 접시 흔들어 재료 섞어보기</span>
+                </button>
+            </div>
+
+            <!-- 오른쪽: 푸놀치 마음밥상 활동 추천 -->
+            <div class="md:col-span-7 bg-white rounded-3xl p-6 border border-leaf-100/60 flex flex-col justify-between shadow-sm relative">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span id="badge-emotion" class="text-xs px-2.5 py-1 rounded-full font-bold"></span>
+                        <span class="text-[11px] text-slate-400">⏱️ 푸놀치(PuNolChi)는 푸드표현하고 놀면 기쁨이 즐거움이 행복이 치솟아나요 라는 의미입니다.</span>
+                    </div>
+
+                    <!-- 추천 식재료 -->
+                    <div class="mb-4">
+                        <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">🌿 마음 안정 식재료 추천</h4>
+                        <div id="recommended-ingredients" class="flex flex-wrap gap-1.5">
+                            <!-- 식재료 배지가 표시됩니다 -->
+                        </div>
+                    </div>
+
+                    <!-- 5분 푸놀치 치유 활동 -->
+                    <div class="bg-leaf-50 rounded-2xl p-4 border border-leaf-100/50">
+                        <h4 class="text-sm font-bold text-leaf-700 mb-1 flex items-center gap-1.5">
+                            🧘‍♀️ 5분 푸놀치(PuNolChi) 마음 치유 활동
+                        </h4>
+                        <p id="funolchi-activity-text" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            감정을 선택하면 마음을 정화하고 진정시키는 아늑한 마음 놀이 방법이 나타납니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3단계: 푸카詩 및 감사 기록 작성 -->
+        <section class="bg-white rounded-3xl p-6 shadow-sm border border-leaf-100/60">
+            <div class="flex items-center gap-2 mb-4 text-leaf-600 font-semibold">
+                <span class="w-1.5 h-6 bg-leaf-500 rounded-full inline-block"></span>
+                <span>STEP 2. 나만의 푸카詩와 오늘 하루 감사 남기기</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 푸카시 입력 -->
+                <div class="flex flex-col">
+                    <label for="pucasi-input" class="text-sm font-bold text-slate-700 mb-1 flex items-center gap-1">
+                        ✍️ 푸카詩 (PuKaSi는 푸드로 표현하고 카메라에 담아 시로 남겨요라는 뜻이에요) 
+                        <span class="text-[10px] text-slate-400 font-normal">(음식을 마음으로 맛보며 읊조리는 마음의 시)</span>
+                    </label>
+                    <textarea id="pucasi-input" rows="4" placeholder="예)&#10;빨간 토마토 한 알 입에 물고&#10;나의 우울한 하늘에&#10;새빨간 신호등을 켜본다.&#10;새콤함에 눈이 번쩍 뜨이네." class="w-full text-sm bg-cream-50 rounded-2xl border border-slate-200 p-4 focus:outline-none focus:border-apricot-300 focus:ring-2 focus:ring-apricot-100 transition-all placeholder:text-slate-400 resize-none"></textarea>
+                </div>
+
+                <!-- 감사 기록 입력 -->
+                <div class="flex flex-col">
+                    <label for="gratitude-input" class="text-sm font-bold text-slate-700 mb-1 flex items-center gap-1">
+                        💝 오늘 하루를 마감하며 적어보는 감사 기록
+                    </label>
+                    <textarea id="gratitude-input" rows="4" placeholder="예)&#10;- 따스한 햇빛을 맞으며 잠시 산책할 수 있어 감사합니다.&#10;- 점심때 마신 허브차 향기가 마음을 진정시켜 주어 고맙습니다." class="w-full text-sm bg-cream-50 rounded-2xl border border-slate-200 p-4 focus:outline-none focus:border-apricot-300 focus:ring-2 focus:ring-apricot-100 transition-all placeholder:text-slate-400 resize-none"></textarea>
+                </div>
+            </div>
+
+            <!-- 오늘 마음밥상 차리기 완료 버튼 -->
+            <div class="mt-6 text-center">
+                <button type="button" onclick="saveMindRecord()" class="w-full sm:w-auto px-10 py-3.5 bg-gradient-to-r from-leaf-500 to-leaf-600 hover:from-leaf-600 hover:to-leaf-500 text-white font-bold rounded-2xl shadow-md shadow-leaf-500/10 hover:shadow-lg transition-all bounce-hover">
+                    ✨ 마음밥상 차려 올리기 (저장)
+                </button>
+            </div>
+        </section>
+
+        <!-- 4단계: 차곡차곡 쌓이는 마음기록 대시보드 -->
+        <section class="mt-4">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold title-font text-slate-700 flex items-center gap-2">
+                    📚 나의 마음밥상 기록첩
+                </h3>
+                <button onclick="clearAllRecords()" class="text-xs text-rose-500 hover:text-rose-600 transition-colors">
+                    전체 기록 비우기
+                </button>
+            </div>
+
+            <!-- 기록 카드 정렬 공간 -->
+            <div id="records-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- 저장된 기록이 없을 때 보여줄 템플릿 -->
+                <div id="no-records" class="col-span-full bg-white/50 border border-dashed border-slate-200 rounded-3xl p-10 text-center flex flex-col items-center justify-center gap-3">
+                    <div class="text-4xl">🌾</div>
+                    <p class="text-sm text-slate-400">아직 차려진 밥상 기록이 없습니다.<br>오늘의 감정을 선택하고 첫 마음 기록을 차려보세요!</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="bg-white border-t border-leaf-100 py-6 text-center text-xs text-slate-400 mt-auto">
+        <p>© 오늘의 푸놀치 마음밥상 - Food Play Therapy Healing Center</p>
+        <p class="mt-1">내면의 빛을 음식 예술과 마음 놀이로 보듬어 주세요.</p>
+    </footer>
+
+    <!-- 알림 메시지 토스트 -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-5 py-3 rounded-2xl flex items-center gap-2 shadow-xl text-xs max-w-xs">
+        <span id="toast-icon">🌱</span>
+        <span id="toast-text">기록이 완료되었습니다!</span>
+    </div>
+
+    <script>
+        /* ==========================================
+           1. 애플리케이션 상수 및 감정별 힐링 데이터 사전
+        ========================================== */
+        const EMOTION_DATA = {
+            joy: {
+                name: '기쁨 💛',
+                colorClass: 'bg-amber-100 text-amber-800 border-amber-300',
+                toastEmoji: '🥳',
+                ingredients: [
+                    { name: '방울토마토 🍅', emoji: '🍅' },
+                    { name: '달콤한 딸기 🍓', emoji: '🍓' },
+                    { name: '노란 파프리카 🫑', emoji: '🫑' },
+                    { name: '오렌지 🍊', emoji: '🍊' }
+                ],
+                activity: '둥근 접시에 방울토마토나 오렌지 슬라이스를 동그랗게 둘러보세요. 나만의 환한 미소 웃음 꽃밭을 그릇에 꾸며보고 소리내어 "행복해!" 라고 외치며 가볍게 한 조각 드셔보세요.',
+                emojisOnPlate: ['🍅', '🍓', '🫑', '🍊', '🍅', '🍊', '🍓']
+            },
+            anxiety: {
+                name: '불안 💜',
+                colorClass: 'bg-sky-100 text-sky-800 border-sky-300',
+                toastEmoji: '🍵',
+                ingredients: [
+                    { name: '따뜻한 카모마일 차 🍵', emoji: '🍵' },
+                    { name: '단단한 호두/견과류 🥜', emoji: '🥜' },
+                    { name: '싱그러운 오이 🥒', emoji: '🥒' },
+                    { name: '허브 잎 🌿', emoji: '🌿' }
+                ],
+                activity: '마음이 갈팡질팡할 때는 단단한 호두알이나 아몬드를 그릇 가운데에 흔들림 없이 한 줄로 나란히 정렬해 보세요. 심호흡을 깊게 하며 견과류의 울퉁불퉁한 표면을 손끝으로 가만히 느껴본 다음, 아작 깨물어 먹으며 안정감을 찾아보세요.',
+                emojisOnPlate: ['🍵', '🥜', '🥒', '🌿', '🥜', '🌿', '🥒']
+            },
+            sadness: {
+                name: '슬픔 💙',
+                colorClass: 'bg-indigo-100 text-indigo-800 border-indigo-300',
+                toastEmoji: '🍫',
+                ingredients: [
+                    { name: '다크 초콜릿 🍫', emoji: '🍫' },
+                    { name: '노랗고 달콤한 고구마 🍠', emoji: '🍠' },
+                    { name: '치즈 슬라이스 🧀', emoji: '🧀' },
+                    { name: '따끈한 우유 🥛', emoji: '🥛' }
+                ],
+                activity: '우울하거나 슬플 때는 달달하게 마음을 감싸주는 초콜릿 가루나 초코 펜을 접시 위에 짜서 부드러운 사랑의 하트를 그려보세요. 따뜻한 김이 나는 고구마 조각에 치즈를 얹어 촛불을 켠 것처럼 감싸쥔 뒤 향을 가만히 들이마시고 따뜻한 온도를 손끝에 느껴보세요.',
+                emojisOnPlate: ['🍫', '🍠', '🧀', '🥛', '🍫', '🧀', '🍠']
+            },
+            anger: {
+                name: '화남 ❤️',
+                colorClass: 'bg-rose-100 text-rose-800 border-rose-300',
+                toastEmoji: '🔥',
+                ingredients: [
+                    { name: '아삭한 당근 🥕', emoji: '🥕' },
+                    { name: '시원한 배/수박 🍉', emoji: '🍉' },
+                    { name: '차가운 페퍼민트 🍃', emoji: '🍃' },
+                    { name: '단단한 견과류 🌰', emoji: '🌰' }
+                ],
+                activity: '솟아오르는 분노가 가득할 때는 아삭한 당근이나 셀러리를 접시에 툭툭 던지듯이 올려보세요. 그리고 손 힘으로 조심스럽게 당근을 뚝! 하고 쪼개보세요. 분노의 에너지를 쪼개는 소리에 담아 털어내고 차가운 페퍼민트 향을 가볍게 맡으며 숨을 가라앉히세요.',
+                emojisOnPlate: ['🥕', '🍉', '🍃', '🌰', '🥕', '🌰', '🍉']
+            },
+            exhausted: {
+                name: '지침 💚',
+                colorClass: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+                toastEmoji: '🍌',
+                ingredients: [
+                    { name: '부드러운 요거트 🥣', emoji: '🥣' },
+                    { name: '에너지 비타민 바나나 🍌', emoji: '🍌' },
+                    { name: '달콤한 꿀 🍯', emoji: '🍯' },
+                    { name: '블루베리 🫐', emoji: '🫐' }
+                ],
+                activity: '온몸의 기운이 빠지고 번아웃이 왔을 때는, 부드러운 하얀 요거트나 죽을 접시에 가만히 부어보세요. 그 위에 꿀 한 술을 동그랗게 실처럼 느리게 떨어뜨려 흐르는 모양을 멍하니 지켜보세요. 바나나 조각을 편안하게 얹어 눈을 감고 미끄러지는 식감을 천천히 느껴봅니다.',
+                emojisOnPlate: ['🥣', '🍌', '🍯', '🫐', '🥣', '🍌', '🍯']
+            },
+            gratitude: {
+                name: '감사 🧡',
+                colorClass: 'bg-apricot-200 text-slate-800 border-apricot-400',
+                toastEmoji: '🍎',
+                ingredients: [
+                    { name: '발갛게 잘 익은 사과 🍎', emoji: '🍎' },
+                    { name: '따뜻한 통밀빵 🍞', emoji: '🍞' },
+                    { name: '푸르른 브로콜리 🥦', emoji: '🥦' },
+                    { name: '포도 한 송이 🍇', emoji: '🍇' }
+                ],
+                activity: '오늘 하루의 크고 작은 일에 감사할 수 있는 여유가 있을 때입니다. 빨간 사과를 조심스레 어루만지며 세상의 빛과 흙의 보살핌에 고마움을 표현해 보세요. 빵을 부드럽게 찢어 접시 위에 날아다니는 나비의 날개 모양으로 펼쳐놓은 뒤 나 자신에게 편안함을 선물하세요.',
+                emojisOnPlate: ['🍎', '🍞', '🥦', '🍇', '🍎', '🍇', '🍞']
+            }
+        };
+
+        // 앱 상태 저장
+        let APP_STATE = {
+            selectedEmotion: null,
+            records: []
+        };
+
+        /* ==========================================
+           2. TOAST ALERTS (토스트 메세지 호출기)
+        ========================================== */
+        function showToast(message, emoji = '🌱') {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastText.innerText = message;
+            toastIcon.innerText = emoji;
+
+            // 보이기 애니메이션 시작
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                // 서서히 가리기
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+
+        /* ==========================================
+           3. EMOTION SELECTION HANDLERS (감정 선택 처리)
+        ========================================== */
+        function selectEmotion(emotionKey) {
+            APP_STATE.selectedEmotion = emotionKey;
+            const data = EMOTION_DATA[emotionKey];
+
+            // 1) 버튼 하이라이트 효과 적용
+            const allButtons = ['joy', 'anxiety', 'sadness', 'anger', 'exhausted', 'gratitude'];
+            allButtons.forEach(key => {
+                const btn = document.getElementById(`btn-${key}`);
+                if (key === emotionKey) {
+                    btn.className = `bounce-hover flex flex-col items-center justify-center p-3 rounded-2xl border-2 ring-4 scale-105 transition-all focus:outline-none ${data.colorClass}`;
+                } else {
+                    btn.className = `bounce-hover flex flex-col items-center justify-center p-3 rounded-2xl border bg-white/40 text-slate-500 hover:text-slate-700 transition-all focus:outline-none`;
+                }
+            });
+
+            // 2) 추천 컨테이너 표시
+            const recBox = document.getElementById('recommendation-box');
+            recBox.classList.remove('hidden');
+
+            // 3) 배지 및 텍스트 데이터 갱신
+            const badge = document.getElementById('badge-emotion');
+            badge.innerText = `오늘 나의 감정: ${data.name}`;
+            badge.className = `text-xs px-2.5 py-1 rounded-full font-bold border ${data.colorClass}`;
+
+            const activityText = document.getElementById('funolchi-activity-text');
+            activityText.innerText = data.activity;
+
+            // 4) 식재료 정보 배지 렌더링
+            const ingredientsContainer = document.getElementById('recommended-ingredients');
+            ingredientsContainer.innerHTML = '';
+            data.ingredients.forEach(item => {
+                const span = document.createElement('span');
+                span.className = 'text-xs bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg border border-slate-200 flex items-center gap-1 font-medium';
+                span.innerText = item.name;
+                ingredientsContainer.appendChild(span);
+            });
+
+            // 5) 마음밥상 위 음식 배치 및 애니메이션 효과
+            renderPlateFood(data.emojisOnPlate);
+
+            showToast(`"${data.name}"에 맞는 마음밥상 식재료와 활동을 추천해 드립니다.`, data.toastEmoji);
+        }
+
+        // 접시 위에 식재료 이모지 렌더링 함수
+        function renderPlateFood(emojis) {
+            const container = document.getElementById('plate-food-container');
+            container.innerHTML = ''; // 초기화
+
+            emojis.forEach((emoji, index) => {
+                const el = document.createElement('div');
+                el.innerText = emoji;
+                el.className = 'text-3xl cursor-pointer select-none absolute transition-all duration-500 ease-out hover:scale-125';
+                
+                // 접시 범위 내 불규칙한 랜덤 포지셔닝 배치 계산
+                const angle = Math.random() * Math.PI * 2;
+                const radius = Math.random() * 50 + 10; // 10px ~ 60px 이내 중심 분포
+                const x = Math.cos(angle) * radius;
+                const y = Math.sin(angle) * radius;
+
+                el.style.transform = `translate(${x}px, ${y}px)`;
+                
+                // 클릭하면 통통 튀며 다른 각도로 흩어지는 인터랙션 제공
+                el.addEventListener('click', () => {
+                    const newAngle = Math.random() * Math.PI * 2;
+                    const newRadius = Math.random() * 60 + 10;
+                    const nx = Math.cos(newAngle) * newRadius;
+                    const ny = Math.sin(newAngle) * newRadius;
+                    el.style.transform = `translate(${nx}px, ${ny}px) scale(1.4)`;
+                    setTimeout(() => {
+                        el.style.transform = `translate(${nx}px, ${ny}px) scale(1)`;
+                    }, 300);
+                });
+
+                container.appendChild(el);
+            });
+        }
+
+        // 흔들기 기능
+        function shakePlate() {
+            const container = document.getElementById('plate-food-container');
+            container.classList.add('animate-ping');
+            setTimeout(() => {
+                container.classList.remove('animate-ping');
+                if (APP_STATE.selectedEmotion) {
+                    const data = EMOTION_DATA[APP_STATE.selectedEmotion];
+                    renderPlateFood(data.emojisOnPlate);
+                }
+            }, 300);
+        }
+
+        /* ==========================================
+           4. PERSISTENT STORAGE & CORE CRUD LOGIC (저장 및 렌더링)
+        ========================================== */
+        // 기록 목록 화면에 다시 그리기
+        function renderRecords() {
+            const container = document.getElementById('records-container');
+            const noRecordsEl = document.getElementById('no-records');
+            
+            // 기존 카드 노드 클리어 (템플릿 제외)
+            const cards = container.querySelectorAll('.record-card');
+            cards.forEach(card => card.remove());
+
+            document.getElementById('record-count').innerText = APP_STATE.records.length;
+
+            if (APP_STATE.records.length === 0) {
+                noRecordsEl.classList.remove('hidden');
+                return;
+            }
+
+            noRecordsEl.classList.add('hidden');
+
+            APP_STATE.records.forEach(record => {
+                const emotionObj = EMOTION_DATA[record.emotionKey];
+                if (!emotionObj) return;
+
+                const card = document.createElement('div');
+                card.className = 'record-card bg-white rounded-3xl p-6 border border-leaf-100/60 shadow-sm flex flex-col justify-between hover:shadow-md transition-all relative overflow-hidden';
+                
+                // 감정에 따른 귀여운 상단 배경 그라데이션 라인
+                card.innerHTML = `
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${record.emotionKey === 'joy' ? 'from-amber-200 to-amber-300' : record.emotionKey === 'anxiety' ? 'from-sky-200 to-sky-300' : record.emotionKey === 'sadness' ? 'from-indigo-200 to-indigo-300' : record.emotionKey === 'anger' ? 'from-rose-200 to-rose-300' : record.emotionKey === 'exhausted' ? 'from-emerald-200 to-emerald-300' : 'from-orange-200 to-orange-300'}"></div>
+                    
+                    <div class="flex justify-between items-start mb-3 mt-1">
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${emotionObj.colorClass} border">
+                            ${emotionObj.name}
+                        </span>
+                        <div class="flex items-center gap-1.5 text-xs text-slate-400">
+                            <span>📅 ${record.date}</span>
+                            <button onclick="deleteRecord(${record.id})" class="text-rose-400 hover:text-rose-600 font-semibold p-1 transition-all" title="삭제">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 inline" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 추천 식재료 소형 칩 목록 -->
+                    <div class="flex flex-wrap gap-1 mb-3">
+                        <span class="text-[10px] text-slate-400 mr-1 flex items-center">올려진 식재료:</span>
+                        ${emotionObj.ingredients.map(ing => `<span class="text-[10px] bg-slate-50 text-slate-500 px-1.5 py-0.5 rounded border border-slate-100">${ing.name}</span>`).join('')}
+                    </div>
+
+                    <!-- 마음의 푸카시 -->
+                    <div class="bg-cream-100 rounded-2xl p-4 border border-apricot-100/50 mb-3 relative">
+                        <span class="text-[9px] text-apricot-500 font-bold uppercase tracking-wider absolute top-2 right-3">📜 푸카詩</span>
+                        <p class="text-xs text-slate-700 leading-relaxed font-serif whitespace-pre-line">${record.pucasi || '작성된 시가 없습니다.'}</p>
+                    </div>
+
+                    <!-- 오늘의 감사 기록 -->
+                    <div class="bg-leaf-50 rounded-2xl p-4 border border-leaf-100/40">
+                        <span class="text-[9px] text-leaf-500 font-bold uppercase tracking-wider block mb-1">💝 오늘의 감사기록</span>
+                        <p class="text-xs text-slate-600 leading-relaxed whitespace-pre-line">${record.gratitude || '작성된 감사기록이 없습니다.'}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // 오늘 기록 저장 핸들러
+        function saveMindRecord() {
+            if (!APP_STATE.selectedEmotion) {
+                showToast("오늘의 감정을 먼저 선택해 주세요!", "⚠️");
+                return;
+            }
+
+            const pucasiVal = document.getElementById('pucasi-input').value.trim();
+            const gratitudeVal = document.getElementById('gratitude-input').value.trim();
+
+            if (!pucasiVal && !gratitudeVal) {
+                showToast("푸카시 혹은 감사기록 중 최소한 하나는 채워주세요!", "✍️");
+                return;
+            }
+
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const hour = String(now.getHours()).padStart(2, '0');
+            const min = String(now.getMinutes()).padStart(2, '0');
+
+            const newRecord = {
+                id: Date.now(),
+                emotionKey: APP_STATE.selectedEmotion,
+                pucasi: pucasiVal,
+                gratitude: gratitudeVal,
+                date: `${year}-${month}-${day} ${hour}:${min}`
+            };
+
+            // 상태에 추가
+            APP_STATE.records.unshift(newRecord); // 가장 최근 기록이 위로 가도록 push 대신 unshift
+
+            // 로컬 스토리지 보관 및 보존
+            localStorage.setItem('funolchi_mind_records', JSON.stringify(APP_STATE.records));
+
+            // 입력 필드 초기화
+            document.getElementById('pucasi-input').value = '';
+            document.getElementById('gratitude-input').value = '';
+
+            // 렌더링 업데이트
+            renderRecords();
+
+            const eData = EMOTION_DATA[APP_STATE.selectedEmotion];
+            showToast("오늘의 따스한 마음밥상이 한 권 등록되었습니다!", eData.toastEmoji);
+        }
+
+        // 개별 기록 삭제 함수
+        function deleteRecord(id) {
+            APP_STATE.records = APP_STATE.records.filter(record => record.id !== id);
+            localStorage.setItem('funolchi_mind_records', JSON.stringify(APP_STATE.records));
+            renderRecords();
+            showToast("선택하신 기록을 비웠습니다.", "🗑️");
+        }
+
+        // 전체 기록 비우기 함수
+        function clearAllRecords() {
+            // alert() 대신 커스텀 컴펌 UI가 원칙이나 편리함을 위해 확인 절차
+            const confirmed = confirm("그동안 쌓인 마음밥상 기록첩을 모두 비우시겠습니까?");
+            if (confirmed) {
+                APP_STATE.records = [];
+                localStorage.removeItem('funolchi_mind_records');
+                renderRecords();
+                showToast("모든 마음 기록첩이 성공적으로 완전히 삭제되었습니다.", "🧼");
+            }
+        }
+
+        /* ==========================================
+           5. APP LOAD INITIALIZATION (초기 부트스트랩)
+        ========================================== */
+        window.onload = function() {
+            // 저장소에서 기존 기록 목록 복원 로드
+            const savedData = localStorage.getItem('funolchi_mind_records');
+            if (savedData) {
+                try {
+                    APP_STATE.records = JSON.parse(savedData);
+                } catch (e) {
+                    APP_STATE.records = [];
+                }
+            }
+
+            // 첫 렌더링
+            renderRecords();
+        };
+    </script>
+</body>
+</html>
